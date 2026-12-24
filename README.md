@@ -22,8 +22,13 @@ Pour les images (visuel principal, projets, actualités), place le fichier dans 
 
 ## Formulaire « Rejoindre »
 
-- Si `NEXT_PUBLIC_JOIN_FORM_ENDPOINT` est défini (voir `.env.example`), les candidatures y sont envoyées en JSON (ex. Formspree).
-- Sinon, le formulaire ouvre un e-mail pré-rempli vers `oqelys01@gmail.com`.
+Les candidatures passent par **Netlify Forms** (aucun serveur à gérer).
+
+- `public/__forms.html` sert uniquement à la détection du formulaire par Netlify au déploiement : les noms des champs doivent rester identiques à ceux de `src/components/JoinForm.tsx`.
+- Activer une fois : Netlify → projet → **Forms** → **Enable form detection**, puis redéployer.
+- Recevoir les candidatures par e-mail : **Forms** → **Form notifications** → **Add notification** → **Email notification** → formulaire `rejoindre`.
+- Anti-spam : champ piège (honeypot) `bot-field` + filtre automatique de Netlify.
+- Option : définir `NEXT_PUBLIC_JOIN_FORM_ENDPOINT` (voir `.env.example`) pour envoyer les réponses vers un autre service (ex. Formspree) à la place.
 
 ## Structure
 
