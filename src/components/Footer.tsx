@@ -60,14 +60,9 @@ export function Footer() {
           {site.name} · Apprendre • Innover • Impacter
         </p>
         {/* « Mentions légales » de la maquette : à ajouter quand la page existera. */}
-        <p className="text-white/80">© <CopyrightYear /> {site.name}</p>
+        <p className="text-white/80">© {new Date().getFullYear()} {site.name}</p>
       </Container>
     </footer>
   );
 }
 
-/** Année figée au moment du build (mise en cache), mise à jour à chaque déploiement. */
-async function CopyrightYear() {
-  "use cache";
-  return <>{new Date().getFullYear()}</>;
-}
