@@ -1,6 +1,7 @@
-import Image from "next/image";
 import { about, activities, hero, news, projects, values } from "@/content/site";
-import { ButtonLink, Container, Eyebrow, ImagePlaceholder, SectionTitle } from "./ui";
+import { ActivityIcon } from "./ActivityIcon";
+import { Photo } from "./Photo";
+import { ButtonLink, Container, Eyebrow, SectionTitle } from "./ui";
 
 export function Hero() {
   return (
@@ -21,16 +22,14 @@ export function Hero() {
             </ButtonLink>
           </div>
         </div>
-        {hero.image ? (
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-            <Image src={hero.image} alt={hero.imageAlt} fill priority className="object-cover" sizes="(min-width: 1024px) 50vw, 100vw" />
-          </div>
-        ) : (
-          <ImagePlaceholder
-            label="[Visuel principal : illustration ou photo de la communauté]"
-            className="aspect-[4/3]"
-          />
-        )}
+        <Photo
+          src={hero.image}
+          alt={hero.imageAlt}
+          placeholder="[Visuel principal : illustration ou photo de la communauté]"
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          priority
+          className="aspect-[4/3] rounded-2xl"
+        />
       </Container>
     </section>
   );
@@ -92,7 +91,7 @@ export function Activities() {
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {activities.items.map((a) => (
             <li key={a.title} className="rounded-xl border border-line bg-white p-5">
-              <div className="h-10 w-10 rounded-lg border-2 border-dashed border-[#8ea3d9] bg-tint" aria-hidden="true" />
+              <ActivityIcon name={a.icon} />
               <h3 className="mt-4 font-semibold text-navy">{a.title}</h3>
               <p className="mt-2 text-sm text-navy-deep/75">{a.text}</p>
             </li>
@@ -112,13 +111,13 @@ export function Projects() {
         <ul className="mt-8 grid gap-5 md:grid-cols-3">
           {projects.items.map((p) => (
             <li key={p.title} className="flex flex-col rounded-xl border border-line bg-white p-4">
-              {p.image ? (
-                <div className="relative aspect-[16/10] overflow-hidden rounded-lg">
-                  <Image src={p.image} alt="" fill className="object-cover" sizes="(min-width: 768px) 33vw, 100vw" />
-                </div>
-              ) : (
-                <ImagePlaceholder label="[Image projet]" className="aspect-[16/10]" />
-              )}
+              <Photo
+                src={p.image}
+                alt=""
+                placeholder="[Image projet]"
+                sizes="(min-width: 768px) 33vw, 100vw"
+                className="aspect-[16/10] rounded-lg"
+              />
               <h3 className="mt-4 font-semibold text-navy">{p.title}</h3>
               <p className="mt-1 text-sm text-navy-deep/75">{p.text}</p>
               <a href={p.href || "#projets"} className="mt-4 text-sm font-semibold text-brand hover:underline">
@@ -141,13 +140,13 @@ export function News() {
         <ul className="mt-8 grid gap-5 md:grid-cols-3">
           {news.items.map((n) => (
             <li key={n.title} className="rounded-xl border border-line bg-white p-4">
-              {n.image ? (
-                <div className="relative aspect-[16/10] overflow-hidden rounded-lg">
-                  <Image src={n.image} alt="" fill className="object-cover" sizes="(min-width: 768px) 33vw, 100vw" />
-                </div>
-              ) : (
-                <ImagePlaceholder label="[Image]" className="aspect-[16/10]" />
-              )}
+              <Photo
+                src={n.image}
+                alt=""
+                placeholder="[Image]"
+                sizes="(min-width: 768px) 33vw, 100vw"
+                className="aspect-[16/10] rounded-lg"
+              />
               <p className="mt-4 text-xs text-muted">{n.date}</p>
               <h3 className="mt-1 font-semibold text-navy">
                 {n.href ? <a href={n.href} className="hover:text-brand">{n.title}</a> : n.title}

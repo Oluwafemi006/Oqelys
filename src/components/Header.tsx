@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { nav, site } from "@/content/site";
+import { asset } from "@/lib/asset";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -11,7 +12,7 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8">
         <a href="#accueil" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
-          <Image src="/images/logo-mark.webp" alt="" width={36} height={37} priority />
+          <Image src={asset("/images/logo-mark.webp")} alt="" width={36} height={37} priority />
           <span className="font-bold text-navy">
             <span className="sm:hidden">{site.shortName}</span>
             <span className="hidden sm:inline">{site.name}</span>

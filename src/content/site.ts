@@ -4,6 +4,10 @@
  * Tous les textes du site sont ici : le pôle Communication peut les modifier
  * sans toucher aux composants. Les valeurs entre crochets [ ... ] sont des
  * emplacements de la maquette qui attendent encore leur vrai contenu.
+ *
+ * Images : les photos actuelles sont des images TEMPORAIRES (Unsplash, licence
+ * libre) en attendant les vraies photos de la communauté. Pour les remplacer,
+ * mettre le fichier dans /public/images et indiquer son chemin, ex. "/images/hero.jpg".
  */
 
 export const site = {
@@ -35,8 +39,7 @@ export const hero = {
     "Oqelys Community : une communauté tech qui apprend, innove et impacte.",
   primaryCta: { label: "Rejoindre la communauté", href: "#rejoindre" },
   secondaryCta: { label: "Découvrir nos activités", href: "#activites" },
-  // Mettre le chemin d'une image dans /public (ex. "/images/hero.jpg") quand elle sera prête.
-  image: "",
+  image: "https://images.unsplash.com/photo-1758270705518-b61b40527e76?auto=format&fit=crop&w=1200&q=70", // temporaire
   imageAlt: "Membres de la communauté Oqelys",
 };
 
@@ -64,31 +67,36 @@ export const values = {
   values: ["Respect", "Entraide", "Confiance", "Partage", "Fraternité", "Initiative"],
 };
 
-export const activities = {
+export type ActivityIcon = "learn" | "code" | "event" | "mentor";
+
+export const activities: {
+  title: string;
+  items: { title: string; text: string; icon: ActivityIcon }[];
+} = {
   title: "Ce que nous faisons",
   items: [
-    { title: "[Activité 1]", text: "[Description]" },
-    { title: "[Activité 2]", text: "[Description]" },
-    { title: "[Activité 3]", text: "[Description]" },
-    { title: "[Activité 4]", text: "[Description]" },
+    { title: "[Activité 1]", text: "[Description]", icon: "learn" },
+    { title: "[Activité 2]", text: "[Description]", icon: "code" },
+    { title: "[Activité 3]", text: "[Description]", icon: "event" },
+    { title: "[Activité 4]", text: "[Description]", icon: "mentor" },
   ],
 };
 
 export const projects = {
   title: "Nos projets",
   items: [
-    { title: "[Nom du projet 1]", text: "[Description courte]", image: "", href: "" },
-    { title: "[Nom du projet 2]", text: "[Description courte]", image: "", href: "" },
-    { title: "[Nom du projet 3]", text: "[Description courte]", image: "", href: "" },
+    { title: "[Nom du projet 1]", text: "[Description courte]", image: "https://images.unsplash.com/photo-1705579610258-215a3e0025aa?auto=format&fit=crop&w=1200&q=70", href: "" },
+    { title: "[Nom du projet 2]", text: "[Description courte]", image: "https://images.unsplash.com/photo-1726831662513-48fb5f72c6f2?auto=format&fit=crop&w=1200&q=70", href: "" },
+    { title: "[Nom du projet 3]", text: "[Description courte]", image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=70", href: "" },
   ],
 };
 
 export const news = {
   title: "Actualités",
   items: [
-    { date: "[Date]", title: "[Titre de l'actualité 1]", image: "", href: "" },
-    { date: "[Date]", title: "[Titre de l'actualité 2]", image: "", href: "" },
-    { date: "[Date]", title: "[Titre de l'actualité 3]", image: "", href: "" },
+    { date: "[Date]", title: "[Titre de l'actualité 1]", image: "https://images.unsplash.com/photo-1760420940953-3958ad9f6287?auto=format&fit=crop&w=1200&q=70", href: "" },
+    { date: "[Date]", title: "[Titre de l'actualité 2]", image: "https://images.unsplash.com/photo-1573497619860-6d82917e4ec8?auto=format&fit=crop&w=1200&q=70", href: "" },
+    { date: "[Date]", title: "[Titre de l'actualité 3]", image: "https://images.unsplash.com/photo-1565350897149-38dfafa81d83?auto=format&fit=crop&w=1200&q=70", href: "" },
   ],
 };
 
