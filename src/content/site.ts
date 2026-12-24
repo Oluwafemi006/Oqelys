@@ -18,8 +18,8 @@ export const site = {
     "Oqelys Community : une communauté tech qui apprend, innove et impacte.",
   email: "oqelys01@gmail.com",
   socials: {
-    facebook: "", // [Lien de la page Facebook]
-    linkedin: "", // [Lien de la page LinkedIn]
+    facebook: "https://www.facebook.com/profile.php?id=61596936621712",
+    linkedin: "https://www.linkedin.com/company/oqelys-community/",
   },
 };
 
