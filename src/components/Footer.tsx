@@ -1,5 +1,6 @@
 import { contact, join, site } from "@/content/site";
 import { JoinForm } from "./JoinForm";
+import { SocialIcon, type SocialName } from "./SocialIcon";
 import { Container, Eyebrow, SectionTitle } from "./ui";
 
 export function Join() {
@@ -17,33 +18,39 @@ export function Join() {
   );
 }
 
-export function Contact() {
-  const cards = [
-    { label: "E-mail", value: site.email, href: `mailto:${site.email}` },
-    { label: "Facebook", value: site.socials.facebook || "[Lien de la page]", href: site.socials.facebook },
-    { label: "LinkedIn", value: site.socials.linkedin || "[Lien de la page]", href: site.socials.linkedin },
-  ];
+const links: { name: SocialName; label: string; value: string; href: string }[] = [
+  { name: "email", label: "E-mail", value: site.email, href: `mailto:${site.email}` },
+  { name: "facebook", label: "Facebook", value: "Oqelys Community", href: site.socials.facebook },
+  { name: "linkedin", label: "LinkedIn", value: "Oqelys Community", href: site.socials.linkedin },
+];
 
+const external = (href: string) =>
+  href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
+
+export function Contact() {
   return (
     <section id="contact" className="bg-surface py-14 sm:py-20">
       <Container>
         <Eyebrow>08 · Contact et réseaux</Eyebrow>
         <SectionTitle>{contact.title}</SectionTitle>
         <ul className="mt-8 grid gap-4 md:grid-cols-3">
-          {cards.map((c) => (
-            <li key={c.label} className="rounded-xl border border-line bg-white p-5">
-              <h3 className="font-semibold text-navy">{c.label}</h3>
-              {c.href ? (
-                <a
-                  href={c.href}
-                  className="mt-1 block break-all text-sm text-navy-deep/80 hover:text-brand"
-                  {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                >
-                  {c.value}
-                </a>
-              ) : (
-                <p className="mt-1 text-sm text-navy-deep/80">{c.value}</p>
-              )}
+          {links.map((l) => (
+            <li key={l.name}>
+              <a
+                href={l.href}
+                {...external(l.href)}
+                className="group flex items-center gap-4 rounded-xl border border-line bg-white p-5 transition-colors hover:border-brand"
+              >
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-tint text-brand">
+                  <SocialIcon name={l.name} />
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-semibold text-navy">{l.label}</span>
+                  <span className="block truncate text-sm text-navy-deep/80 group-hover:text-brand">
+                    {l.value}
+                  </span>
+                </span>
+              </a>
             </li>
           ))}
         </ul>
@@ -59,8 +66,24 @@ export function Footer() {
         <p className="font-semibold">
           {site.name} · Apprendre • Innover • Impacter
         </p>
-        {/* « Mentions légales » de la maquette : à ajouter quand la page existera. */}
-        <p className="text-white/80">© {new Date().getFullYear()} {site.name}</p>
+        <div className="flex items-center gap-4">
+          <ul className="flex items-center gap-3">
+            {links.map((l) => (
+              <li key={l.name}>
+                <a
+                  href={l.href}
+                  {...external(l.href)}
+                  aria-label={l.label}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full text-white/80 hover:bg-white/10 hover:text-white"
+                >
+                  <SocialIcon name={l.name} size={16} />
+                </a>
+              </li>
+            ))}
+          </ul>
+          {/* « Mentions légales » de la maquette : à ajouter quand la page existera. */}
+          <p className="text-white/80">© {new Date().getFullYear()} {site.name}</p>
+        </div>
       </Container>
     </footer>
   );
