@@ -10,7 +10,11 @@ export function Join() {
         <div>
           <Eyebrow tone="accent">07 · Rejoindre</Eyebrow>
           <SectionTitle light>{join.title}</SectionTitle>
-          <p className="mt-4 max-w-md text-white/90">{join.text}</p>
+          {join.paragraphs.map((t) => (
+            <p key={t.slice(0, 20)} className="mt-4 max-w-md leading-relaxed text-white/90">
+              {t}
+            </p>
+          ))}
         </div>
         <JoinForm />
       </Container>

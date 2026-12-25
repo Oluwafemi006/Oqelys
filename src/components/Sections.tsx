@@ -42,7 +42,11 @@ export function About() {
         <div>
           <Eyebrow>02 · À propos</Eyebrow>
           <SectionTitle>{about.title}</SectionTitle>
-          <p className="mt-4 leading-relaxed text-navy-deep/80">{about.text}</p>
+          {about.paragraphs.map((t) => (
+            <p key={t.slice(0, 20)} className="mt-4 leading-relaxed text-navy-deep/80">
+              {t}
+            </p>
+          ))}
         </div>
         <div className="lg:pt-8">
           <h3 className="font-semibold text-navy">{about.nameMeaningTitle}</h3>
@@ -76,7 +80,13 @@ export function Values() {
             </li>
           ))}
         </ul>
-        <p className="mt-8 text-sm font-semibold text-white">{values.values.join(" · ")}</p>
+        <ul className="mt-8 flex flex-wrap gap-2">
+          {values.values.map((v) => (
+            <li key={v} className="rounded-full border border-white/25 px-3.5 py-1.5 text-sm font-medium text-white">
+              {v}
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   );
