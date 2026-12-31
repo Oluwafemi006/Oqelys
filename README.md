@@ -20,22 +20,17 @@ Les valeurs entre crochets `[ ... ]` sont les emplacements de la maquette qui at
 
 Pour les images (visuel principal, projets, actualités), place le fichier dans `public/images/` et renseigne son chemin (ex. `"/images/hero.jpg"`) dans le champ `image` correspondant.
 
-## Formulaire « Rejoindre »
+## Candidatures et contact
 
-Les candidatures passent par **Netlify Forms** (aucun serveur à gérer).
-
-- `public/__forms.html` sert uniquement à la détection du formulaire par Netlify au déploiement : les noms des champs doivent rester identiques à ceux de `src/components/JoinForm.tsx`.
-- Activer une fois : Netlify → projet → **Forms** → **Enable form detection**, puis redéployer.
-- Recevoir les candidatures par e-mail : **Forms** → **Form notifications** → **Add notification** → **Email notification** → formulaire `rejoindre`.
-- Anti-spam : champ piège (honeypot) `bot-field` + filtre automatique de Netlify.
-- Option : définir `NEXT_PUBLIC_JOIN_FORM_ENDPOINT` (voir `.env.example`) pour envoyer les réponses vers un autre service (ex. Formspree) à la place.
+- **Candidatures** : le bouton « Envoyer ma candidature » mène à la page de recrutement externe (`site.recruitmentUrl` dans `src/content/site.ts`). Le site ne stocke aucune candidature.
+- **Formulaire de contact** (`src/components/ContactForm.tsx`) : sans serveur, il prépare le message et l'ouvre dans WhatsApp ou dans la messagerie du visiteur.
 
 ## Structure
 
 ```
 src/
   app/          layout, page, icônes
-  components/   Header, Sections, JoinForm, Footer, ui
+  components/   Header, Sections, ContactForm, Footer, ui
   content/      site.ts  ← textes du site
 public/images/  logo et images
 ```
