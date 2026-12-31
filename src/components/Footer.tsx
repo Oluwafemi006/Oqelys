@@ -1,4 +1,6 @@
-import { contact, join, site } from "@/content/site";
+import Image from "next/image";
+import { contact, footer, join, nav, site } from "@/content/site";
+import { asset } from "@/lib/asset";
 import { ContactForm } from "./ContactForm";
 import { SocialIcon, type SocialName } from "./SocialIcon";
 import { Container, Eyebrow, SectionTitle } from "./ui";
@@ -93,32 +95,90 @@ export function Contact() {
 }
 
 export function Footer() {
+  const year = new Date().getFullYear();
   return (
-    <footer className="bg-navy py-6 text-white">
-      <Container className="flex flex-col gap-2 text-sm sm:flex-row sm:items-center sm:justify-between">
-        <p className="font-semibold">
-          {site.name} · {site.slogan}
-        </p>
-        <div className="flex items-center gap-4">
-          <ul className="flex items-center gap-3">
+    <footer className="bg-navy text-white">
+      <Container className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+        <div>
+          <a href={asset("/#accueil")} className="inline-flex items-center gap-2.5">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white">
+              <Image src={asset("/images/logo-mark.webp")} alt="" width={30} height={31} />
+            </span>
+            <span className="text-lg font-bold">{site.name}</span>
+          </a>
+          <p className="mt-3 font-semibold text-accent">{site.slogan}</p>
+          <p className="mt-2 max-w-xs text-sm leading-relaxed text-white/75">{footer.about}</p>
+        </div>
+
+        <nav aria-label="Liens du pied de page">
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-white/60">Navigation</h3>
+          <ul className="mt-4 space-y-2.5 text-sm">
+            {nav.map((item) => (
+              <li key={item.href}>
+                <a href={asset(item.href)} className="text-white/85 hover:text-white">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div>
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-white/60">Contact</h3>
+          <ul className="mt-4 space-y-2.5 text-sm">
+            <li>
+              <a href={`mailto:${site.email}`} className="break-all text-white/85 hover:text-white">
+                {site.email}
+              </a>
+            </li>
+            <li>
+              <a
+                href={`https://wa.me/${site.whatsapp.number}`}
+                {...external("https://")}
+                className="text-white/85 hover:text-white"
+              >
+                {site.whatsapp.display}
+              </a>
+            </li>
+          </ul>
+          <ul className="mt-5 flex items-center gap-2">
             {links.map((l) => (
               <li key={l.name}>
                 <a
                   href={l.href}
                   {...external(l.href)}
                   aria-label={l.label}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full text-white/80 hover:bg-white/10 hover:text-white"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
                 >
                   <SocialIcon name={l.name} size={16} />
                 </a>
               </li>
             ))}
           </ul>
-          {/* « Mentions légales » de la maquette : à ajouter quand la page existera. */}
-          <p className="text-white/80">© {new Date().getFullYear()} {site.name}</p>
+        </div>
+
+        <div>
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-white/60">Rejoindre</h3>
+          <p className="mt-4 text-sm leading-relaxed text-white/85">{footer.joinText}</p>
+          <a
+            href={site.recruitmentUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex items-center justify-center rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy-deep hover:bg-accent-dark"
+          >
+            {join.cta} →
+          </a>
         </div>
       </Container>
+
+      <div className="border-t border-white/10">
+        <Container className="flex flex-col gap-2 py-5 text-sm text-white/70 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {year} {site.name}. Tous droits réservés.</p>
+          <a href={asset("/mentions-legales/")} className="hover:text-white">
+            Mentions légales et confidentialité
+          </a>
+        </Container>
+      </div>
     </footer>
   );
 }
-
