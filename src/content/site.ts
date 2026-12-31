@@ -36,12 +36,12 @@ export const site = {
 };
 
 export const nav = [
-  { label: "À propos", href: "#a-propos" },
-  { label: "Piliers", href: "#valeurs" },
-  { label: "Activités", href: "#activites" },
-  { label: "Projets", href: "#projets" },
-  { label: "Actualités", href: "#actualites" },
-  { label: "Contact", href: "#contact" },
+  { label: "À propos", href: "/#a-propos" },
+  { label: "Piliers", href: "/#valeurs" },
+  { label: "Activités", href: "/#activites" },
+  { label: "Projets", href: "/#projets" },
+  { label: "Actualités", href: "/#actualites" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export const hero = {
@@ -50,7 +50,7 @@ export const hero = {
   subtitle:
     "Oqelys est une communauté numérique de jeunes qui apprennent les uns des autres, partagent ce qu'ils savent et construisent ensemble des solutions utiles.",
   primaryCta: { label: "Rejoindre la communauté", href: "#rejoindre" },
-  secondaryCta: { label: "Découvrir Oqelys", href: "#a-propos" },
+  secondaryCta: { label: "Découvrir Oqelys", href: "/#a-propos" },
   image: unsplash("1758270705518-b61b40527e76"), // temporaire
   imageAlt: "Jeunes qui collaborent",
 };
@@ -220,4 +220,10 @@ export const join = {
 export const contact = {
   title: "Restons en contact",
   formTitle: "Écris-nous",
+};
+
+export const footer = {
+  about:
+    "Une communauté numérique de jeunes qui apprennent ensemble, partagent leurs connaissances et construisent des solutions utiles.",
+  joinText: "Aucun diplôme exigé : la curiosité et l'envie de contribuer suffisent.",
 };

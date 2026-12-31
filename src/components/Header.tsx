@@ -11,7 +11,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8">
-        <a href="#accueil" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
+        <a href={asset("/#accueil")} className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
           <Image src={asset("/images/logo-mark.webp")} alt="" width={36} height={37} priority />
           <span className="font-bold text-navy">
             <span className="sm:hidden">{site.shortName}</span>
@@ -23,14 +23,14 @@ export function Header() {
           {nav.map((item) => (
             <a
               key={item.href}
-              href={item.href}
+              href={asset(item.href)}
               className="text-sm font-medium text-navy-deep hover:text-brand"
             >
               {item.label}
             </a>
           ))}
           <a
-            href="#rejoindre"
+            href={asset("/#rejoindre")}
             className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-navy-deep hover:bg-accent-dark"
           >
             Rejoindre
@@ -61,7 +61,7 @@ export function Header() {
             {nav.map((item) => (
               <li key={item.href}>
                 <a
-                  href={item.href}
+                  href={asset(item.href)}
                   className="block rounded-lg px-3 py-3 text-base font-medium text-navy-deep hover:bg-tint"
                   onClick={() => setOpen(false)}
                 >
@@ -71,7 +71,7 @@ export function Header() {
             ))}
             <li className="pt-2">
               <a
-                href="#rejoindre"
+                href={asset("/#rejoindre")}
                 className="block rounded-lg bg-accent px-3 py-3 text-center font-semibold text-navy-deep"
                 onClick={() => setOpen(false)}
               >
